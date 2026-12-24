@@ -57,6 +57,15 @@ export const PROFESSIONAL_EXPERIENCE = [
 export const PORTFOLIO_HEADING = 'Transforming business requirements into scalable modern applications with 5 years of expertise in building enterprise-level solutions.'
 export const PROJECT_DATA = [
     {
+      title: 'ReplyDesk — AI Customer Inbox (Open Source)',
+      description:
+        'AI-powered customer inbox for small businesses: an embeddable chat widget, a RAG support bot that answers from the business\'s own documents, a live shared inbox and scheduled email campaigns. Multi-service monorepo with tests and CI.',
+      image: '/images/replydesk.png',
+      tags: ['Next.js', 'TypeScript', 'Node.js', '.NET', 'Python', 'Supabase', 'AI / RAG'],
+      demo: '#',
+      github: 'https://github.com/Taimoorjabran/replydesk',
+    },
+    {
       title: 'Kinexis — Enterprise Integration Platform',
       description:
         'Built complex UI to manage Salesforce, BigCommerce, and third-party integrations. Implemented OAuth 2.0 PKCE flows and an activity dashboard with real-time notifications.',
