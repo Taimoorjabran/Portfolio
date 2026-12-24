@@ -30,7 +30,7 @@ export const PROFESSIONAL_EXPERIENCE = [
     {
         role: 'Senior Software Engineer',
         company: 'Pulseem',
-        period: 'May 2026 - Present',
+        period: 'Nov 2025 - Dec 2026',
         location: 'Remote',
         description: 'Building features for a multi-tenant marketing automation SaaS that runs email, SMS and WhatsApp campaigns for businesses.',
         achievements: [
@@ -45,7 +45,7 @@ export const PROFESSIONAL_EXPERIENCE = [
     {
         role: 'Senior Engineer',
         company: 'Celestial Systems Inc.',
-        period: 'May 2021 - Apr 2026',
+        period: 'May 2021 - Oct 2025',
         location: 'Noida, India',
         description: 'Leading the frontend development team in building enterprise-level React applications.',
         achievements: [
