@@ -1,7 +1,7 @@
 import React from 'react';
 import { faCheckCircle } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { KEY_STRENGTHS, NOTABLE_CONTRIBUTIONS, PROFESSIONAL_SUMMARY } from '@/app/constants';
+import { KEY_STRENGTHS, NOTABLE_CONTRIBUTIONS, PROFESSIONAL_SUMMARY, TECH_STACK } from '@/app/constants';
 
 
 
@@ -43,13 +43,7 @@ const AboutSection: React.FC = () => {
           <div className="mt-10 pt-8 border-t border-gray-200">
             <h3 className="text-xl font-semibold mb-6 text-gray-800">Tech Stack</h3>
             <div className="flex flex-wrap gap-3">
-              {[
-                'React.js', 'Next.js', 'JavaScript (ES6+)', 'TypeScript', 'Redux Toolkit', 'Node.js',
-                'Express', 'MongoDB', 'Socket.IO', 'Salesforce', 'BigCommerce', 'Tailwind CSS',
-                'Material UI', 'HTML5', 'CSS/SASS/LESS', 'Jest', 'React Testing Library',
-                'Webpack', 'Vite', 'Babel', 'CI/CD', 'Docker', 'AWS',
-                'Python', '.NET (C#)', 'PostgreSQL', 'Supabase', 'OpenAI / Claude APIs', 'RAG / LLMs'
-              ].map((tech, index) => (
+              {TECH_STACK.map((tech, index) => (
                 <span
                   key={index}
                   className="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium"

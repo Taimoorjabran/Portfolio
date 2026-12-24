@@ -7,16 +7,24 @@ import {
     faCloud,
     faDownload,
     faRobot,
+    faCode,
+    faServer,
+    faDatabase,
+    faBrain,
+    faLayerGroup,
+    faLanguage,
+    faUniversalAccess,
   } from '@fortawesome/free-solid-svg-icons';
   import { faDocker } from '@fortawesome/free-brands-svg-icons';
 
 export const KEY_STRENGTHS = [
-    'Advanced React Patterns & Hooks',
-    'Next.js App Router & SSR/SSG',
-    'Scalable Backend with Node.js & MongoDB',
-    'JWT-based Auth & Role Management',
-    'WebSockets & Real-Time Architecture',
-    'AI-Driven Solutions: LLM Integration & RAG Chatbots'
+    'Advanced React patterns, hooks and performance tuning',
+    'Next.js App Router, SSR/SSG and SEO',
+    'REST APIs with Node.js, Express and ASP.NET Web API',
+    'PostgreSQL, SQL Server, MongoDB and Supabase',
+    'Auth, role-based access and multi-tenant SaaS',
+    'Real-time apps with WebSockets and Socket.IO',
+    'AI-driven solutions: LLM integration, RAG chatbots and AI assistants'
 ];
 export const PROFESSIONAL_SUMMARY = 'Senior Software Engineer with 6+ years of experience building scalable, high-performance web applications and AI-driven solutions. Proficient in React.js, Next.js, TypeScript and Node.js, with hands-on experience in .NET, PostgreSQL and Supabase. I build AI features that solve real business problems, including LLM-powered assistants, RAG chatbots trained on company knowledge, and AI-assisted content tools. Adept at working across cross-functional teams, improving web vitals, and leading development efforts in fast-moving environments.'
 export const NOTABLE_CONTRIBUTIONS = [
@@ -24,7 +32,8 @@ export const NOTABLE_CONTRIBUTIONS = [
     'Led end-to-end development of forecasting and health care platforms',
     'Streamlined CI/CD process cutting deployment time by 60%',
     'Mentored junior developers and onboarded new team members',
-    'Built AI-powered customer service assistants with knowledge bases, test chat and usage analytics'
+    'Built AI-powered customer service assistants with knowledge bases, test chat and usage analytics',
+    'Open-sourced ReplyDesk, a multi-service AI customer inbox built with Next.js, Node.js, .NET, Python and Supabase'
   ];
 export const PROFESSIONAL_EXPERIENCE = [
     {
@@ -55,7 +64,7 @@ export const PROFESSIONAL_EXPERIENCE = [
             'Mentored junior engineers, conducted code reviews, and participated in architectural decisions.',
             'Implemented dynamic dashboards, multi-tenant solutions, and scalable web modules.'
         ],
-        tech: ['React', 'Next.js', 'TypeScript', 'GraphQL', 'Node.js', 'MongoDB', 'Ci/CD', 'Jest', 'AWS']
+        tech: ['React', 'Next.js', 'TypeScript', 'GraphQL', 'Node.js', 'MongoDB', 'CI/CD', 'Jest', 'AWS']
     },
     {
         role: 'Frontend Developer',
@@ -131,7 +140,7 @@ export const PROJECT_DATA = [
     {
       title: '360 View — Virtual Tour Platform',
       description:
-        'Built a mobile-first 360° virtual tour app with form data capture and seamless media experiences. User can experience virtual tours in 360 view.',
+        'Built a mobile-first 360° virtual tour app where users explore spaces in full 360° view, with form data capture and smooth media playback.',
       image: '/images/360_View.png',
       tags: ['React', 'Redux', 'CSS', 'Firebase'],
       demo: '#',
@@ -141,27 +150,78 @@ export const PROJECT_DATA = [
 
 export const ADDITIONAL_SKILLS = [
     { name: 'AI-Driven Solutions', icon: faRobot },
+    { name: 'Multi-Tenant SaaS', icon: faLayerGroup },
     { name: 'Performance Optimization', icon: faTachometerAlt },
+    { name: 'Accessibility (WCAG)', icon: faUniversalAccess },
+    { name: 'i18n and RTL Layouts', icon: faLanguage },
     { name: 'Responsive Design', icon: faMobileAlt },
     { name: 'SEO', icon: faSearch },
-    { name: 'Agile/Scrum', icon: faTasks },
     { name: 'Testing', icon: faVial },
+    { name: 'Agile/Scrum', icon: faTasks },
     { name: 'AWS', icon: faCloud },
     { name: 'Docker', icon: faDocker }
   ];
 
-export const FRONTEND_SKILLS = [
-    { name: 'React.js', level: 95 },
-    { name: 'Next.js', level: 90 },
-    { name: 'TypeScript', level: 85 },
-    { name: 'Redux/Context', level: 90 },
-    { name: 'CSS/SASS', level: 88 }
+export const SKILL_RADAR = [
+    { name: 'React / Next.js', level: 95 },
+    { name: 'TypeScript', level: 88 },
+    { name: 'Node.js & APIs', level: 88 },
+    { name: 'Databases', level: 82 },
+    { name: '.NET / C#', level: 78 },
+    { name: 'AI & LLMs', level: 82 }
   ];
 
-export const BACKEND_AND_TOOLS = [
-    { name: 'Node.js', level: 80 },
-    { name: 'GraphQL', level: 75 },
-    { name: 'REST APIs', level: 90 },
-    { name: 'Git/GitHub', level: 92 },
-    { name: 'CI/CD', level: 85 }
+export const SKILL_GROUPS = [
+    {
+      title: 'Frontend',
+      icon: faCode,
+      skills: [
+        { name: 'React.js', level: 95 },
+        { name: 'Next.js', level: 90 },
+        { name: 'TypeScript', level: 88 },
+        { name: 'Redux/Context', level: 90 },
+        { name: 'Tailwind CSS / SASS', level: 88 }
+      ]
+    },
+    {
+      title: 'Backend',
+      icon: faServer,
+      skills: [
+        { name: 'Node.js & Express', level: 88 },
+        { name: 'REST APIs', level: 90 },
+        { name: '.NET (C#, ASP.NET Web API)', level: 78 },
+        { name: 'GraphQL', level: 75 },
+        { name: 'WebSockets / Socket.IO', level: 82 }
+      ]
+    },
+    {
+      title: 'Databases',
+      icon: faDatabase,
+      skills: [
+        { name: 'PostgreSQL', level: 82 },
+        { name: 'SQL Server', level: 78 },
+        { name: 'MongoDB', level: 80 },
+        { name: 'Supabase', level: 82 },
+        { name: 'Stored Procedures & Indexing', level: 75 }
+      ]
+    },
+    {
+      title: 'AI & DevOps',
+      icon: faBrain,
+      skills: [
+        { name: 'LLM APIs (OpenAI, Claude)', level: 85 },
+        { name: 'RAG & Vector Search', level: 80 },
+        { name: 'Python', level: 72 },
+        { name: 'CI/CD & GitHub Actions', level: 85 },
+        { name: 'Docker & AWS', level: 75 }
+      ]
+    }
+  ];
+
+export const TECH_STACK = [
+    'React.js', 'Next.js', 'TypeScript', 'JavaScript (ES6+)', 'Node.js', 'Express',
+    '.NET (C#)', 'Python', 'PostgreSQL', 'SQL Server', 'MongoDB', 'Supabase',
+    'OpenAI / Claude APIs', 'RAG / LLMs', 'GraphQL', 'REST APIs', 'Socket.IO',
+    'Redux Toolkit', 'Tailwind CSS', 'Material UI', 'Jest', 'React Testing Library',
+    'Docker', 'AWS', 'CI/CD', 'Salesforce', 'BigCommerce', 'Vite', 'Webpack'
   ];

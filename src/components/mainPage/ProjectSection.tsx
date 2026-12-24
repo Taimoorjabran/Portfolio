@@ -17,10 +17,15 @@ const ProjectsSection: React.FC = () => {
           ))}
         </div>
         <div className="text-center mt-12">
-          <button className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors duration-300 !rounded-button cursor-pointer whitespace-nowrap">
-            View All Projects
+          <a
+            href="https://github.com/Taimoorjabran?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors duration-300 !rounded-button cursor-pointer whitespace-nowrap"
+          >
+            View All Projects on GitHub
             <FontAwesomeIcon icon={faArrowRight} className="ml-2" />
-          </button>
+          </a>
         </div>
       </div>
     </section>

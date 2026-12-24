@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as echarts from 'echarts';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { ADDITIONAL_SKILLS, FRONTEND_SKILLS, BACKEND_AND_TOOLS } from '@/app/constants';
+import { ADDITIONAL_SKILLS, SKILL_GROUPS, SKILL_RADAR } from '@/app/constants';
 
 
 
@@ -15,15 +15,8 @@ const SkillsSection: React.FC = () => {
       const option = {
         animation: false,
         radar: {
-          indicator: [
-            { name: 'React.js', max: 100 },
-            { name: 'Next.js', max: 100 },
-            { name: 'TypeScript', max: 100 },
-            { name: 'Node.js', max: 100 },
-            { name: 'User Interface', max: 100 },
-            { name: 'Performance', max: 100 }
-          ],
-          radius: 130,
+          indicator: SKILL_RADAR.map((s) => ({ name: s.name, max: 100 })),
+          radius: '70%',
           splitNumber: 5,
           axisName: {
             color: '#333',
@@ -34,7 +27,7 @@ const SkillsSection: React.FC = () => {
         series: [{
           type: 'radar',
           data: [{
-            value: [95, 90, 85, 80, 88, 92],
+            value: SKILL_RADAR.map((s) => s.level),
             name: 'Skills',
             areaStyle: {
               color: 'rgba(59, 130, 246, 0.6)'
@@ -67,54 +60,34 @@ const SkillsSection: React.FC = () => {
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-800">
           Technical <span className="text-blue-600">Skills</span>
         </h2>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div ref={skillChartRef} className="w-full h-80"></div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <div ref={skillChartRef} className="w-full h-96 lg:sticky lg:top-24"></div>
           <div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div>
-                <h3 className="text-xl font-semibold mb-6 text-gray-800 flex items-center">
-                  <i className="fas fa-code text-blue-600 mr-3"></i>
-                  Frontend
-                </h3>
-                <ul className="space-y-4">
-                  {FRONTEND_SKILLS.map((skill, index) => (
-                    <li key={index}>
-                      <div className="flex justify-between mb-1">
-                        <span className="text-gray-700">{skill.name}</span>
-                        <span className="text-gray-500">{skill.level}%</span>
-                      </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div
-                          className="bg-blue-600 h-2 rounded-full"
-                          style={{ width: `${skill.level}%` }}
-                        ></div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-6 text-gray-800 flex items-center">
-                  <i className="fas fa-server text-blue-600 mr-3"></i>
-                  Backend & Tools
-                </h3>
-                <ul className="space-y-4">
-                  {BACKEND_AND_TOOLS.map((skill, index) => (
-                    <li key={index}>
-                      <div className="flex justify-between mb-1">
-                        <span className="text-gray-700">{skill.name}</span>
-                        <span className="text-gray-500">{skill.level}%</span>
-                      </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div
-                          className="bg-blue-600 h-2 rounded-full"
-                          style={{ width: `${skill.level}%` }}
-                        ></div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {SKILL_GROUPS.map((group) => (
+                <div key={group.title}>
+                  <h3 className="text-xl font-semibold mb-6 text-gray-800 flex items-center">
+                    <FontAwesomeIcon icon={group.icon} className="text-blue-600 mr-3" />
+                    {group.title}
+                  </h3>
+                  <ul className="space-y-4">
+                    {group.skills.map((skill) => (
+                      <li key={skill.name}>
+                        <div className="flex justify-between mb-1">
+                          <span className="text-gray-700">{skill.name}</span>
+                          <span className="text-gray-500">{skill.level}%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div
+                            className="bg-blue-600 h-2 rounded-full"
+                            style={{ width: `${skill.level}%` }}
+                          ></div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
             <div className="mt-12">
               <h3 className="text-xl font-semibold mb-6 text-gray-800 flex items-center">

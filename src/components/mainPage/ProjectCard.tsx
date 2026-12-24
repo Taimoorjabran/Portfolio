@@ -19,7 +19,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, image, ta
           src={image}
           alt={title}
           fill
-          className="transition-transform duration-500 hover:scale-105"
+          className="object-cover object-top transition-transform duration-500 hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" 
         />
       </div>
@@ -37,24 +37,28 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, image, ta
         </div>
         <p className="text-gray-600 mb-6">{description}</p>
         <div className="flex space-x-4">
-          <a
-            href={demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-600 hover:text-blue-800 font-medium flex items-center cursor-pointer"
-          >
-            <i className="fas fa-external-link-alt mr-2"></i>
-            Live Demo
-          </a>
-          <a
-            href={github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-700 hover:text-gray-900 font-medium flex items-center cursor-pointer"
-          >
-            <i className="fab fa-github mr-2"></i>
-            GitHub
-          </a>
+          {demo && demo !== '#' && (
+            <a
+              href={demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 hover:text-blue-800 font-medium flex items-center cursor-pointer"
+            >
+              <i className="fas fa-external-link-alt mr-2"></i>
+              Live Demo
+            </a>
+          )}
+          {github && github !== '#' && (
+            <a
+              href={github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-700 hover:text-gray-900 font-medium flex items-center cursor-pointer"
+            >
+              <i className="fab fa-github mr-2"></i>
+              GitHub
+            </a>
+          )}
         </div>
       </div>
     </div>

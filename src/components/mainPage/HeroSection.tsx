@@ -45,7 +45,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollToSection }) => {
         <div className="flex flex-col md:flex-row items-center justify-between">
           <div className="md:w-3/5 text-center md:text-left text-white">
             <div className="inline-block px-4 py-2 bg-blue-600/20 rounded-full mb-6">
-              <span className="text-blue-400 font-semibold">Available for Frontend, Backend and Full Stack Engineer roles</span>
+              <span className="text-blue-400 font-semibold">Open to Senior Full-Stack, Frontend and AI Engineering roles</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
               <span className="bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">Taimoor Jabran</span>

@@ -14,6 +14,7 @@ const Footer = () => {
           <h4 className="text-lg font-semibold text-white mb-3">Quick Links</h4>
           <ul className="space-y-2">
             <li><a href="#about" className="hover:text-white transition">About</a></li>
+            <li><a href="#skills" className="hover:text-white transition">Skills</a></li>
             <li><a href="#projects" className="hover:text-white transition">Projects</a></li>
             <li><a href="#experience" className="hover:text-white transition">Experience</a></li>
             <li><a href="#contact" className="hover:text-white transition">Contact</a></li>
