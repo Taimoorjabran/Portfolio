@@ -45,7 +45,7 @@ export const PROFESSIONAL_EXPERIENCE = [
     {
         role: 'Senior Engineer',
         company: 'Celestial Systems Inc.',
-        period: 'May 2021 - Oct 2025',
+        period: 'May 2021 - Nov 2025',
         location: 'Noida, India',
         description: 'Leading the frontend development team in building enterprise-level React applications.',
         achievements: [
