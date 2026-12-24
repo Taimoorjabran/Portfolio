@@ -11,7 +11,7 @@ interface HeroSectionProps {
 
 const HeroSection: React.FC<HeroSectionProps> = ({ scrollToSection }) => {
   const [typedText, setTypedText] = useState('');
-  const fullText = '5 Years Experience • Software Engineer • Frontend Expert';
+  const fullText = '6+ Years Experience • Senior Software Engineer • AI-Driven Solutions';
   const typingSpeed = 100;
 
   useEffect(() => {
@@ -50,7 +50,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollToSection }) => {
             <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
               <span className="bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">Taimoor Jabran</span>
               <br />
-              <span className="text-white">Software Engineer</span>
+              <span className="text-white">Senior Software Engineer</span>
             </h1>
             <div className="h-8 mb-8">
               <p className="text-xl md:text-2xl font-light">{typedText}<span className="animate-pulse">|</span></p>
@@ -74,7 +74,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollToSection }) => {
             </div>
             <div className="flex items-center mt-12 space-x-6">
               <div className="flex flex-col">
-                <span className="text-4xl font-bold text-blue-400">5</span>
+                <span className="text-4xl font-bold text-blue-400">6+</span>
                 <span className="text-gray-400">Years Experience</span>
               </div>
               <div className="w-px h-12 bg-gray-700"></div>

@@ -6,7 +6,7 @@ const Footer = () => {
         <div>
           <h3 className="text-xl font-bold text-white mb-2">Taimoor Jabran</h3>
           <p className="text-sm text-gray-400 w-3/4">
-            Software Engineer passionate about building modern web experiences and using new technologies.
+            Senior Software Engineer passionate about building modern web experiences and AI-driven solutions.
           </p>
         </div>
 

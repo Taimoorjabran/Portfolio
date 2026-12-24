@@ -6,6 +6,7 @@ import {
     faVial,
     faCloud,
     faDownload,
+    faRobot,
   } from '@fortawesome/free-solid-svg-icons';
   import { faDocker } from '@fortawesome/free-brands-svg-icons';
 
@@ -14,20 +15,37 @@ export const KEY_STRENGTHS = [
     'Next.js App Router & SSR/SSG',
     'Scalable Backend with Node.js & MongoDB',
     'JWT-based Auth & Role Management',
-    'WebSockets & Real-Time Architecture'
+    'WebSockets & Real-Time Architecture',
+    'AI-Driven Solutions: LLM Integration & RAG Chatbots'
 ];
-export const PROFESSIONAL_SUMMARY = 'Experienced Senior Software Engineer with 5 years of expertise in building scalable, high - performance web applications and delivering user - centric designs.Proficient in React.js, Next.js, and Node.js integrations with strong experience in frontend, backend, and cloud - based solutions.Adept at working across cross - functional teams, enhancing web vitals, and leading development efforts in dynamic environments.'
+export const PROFESSIONAL_SUMMARY = 'Senior Software Engineer with 6+ years of experience building scalable, high-performance web applications and AI-driven solutions. Proficient in React.js, Next.js, TypeScript and Node.js, with hands-on experience in .NET, PostgreSQL and Supabase. I build AI features that solve real business problems, including LLM-powered assistants, RAG chatbots trained on company knowledge, and AI-assisted content tools. Adept at working across cross-functional teams, improving web vitals, and leading development efforts in fast-moving environments.'
 export const NOTABLE_CONTRIBUTIONS = [
     'Reduced frontend load times by 40% via code-splitting and core web vital improvements',
     'Led end-to-end development of forecasting and health care platforms',
     'Streamlined CI/CD process cutting deployment time by 60%',
-    'Mentored junior developers and onboarded new team members'
+    'Mentored junior developers and onboarded new team members',
+    'Built AI-powered customer service assistants with knowledge bases, test chat and usage analytics'
   ];
 export const PROFESSIONAL_EXPERIENCE = [
     {
+        role: 'Senior Software Engineer',
+        company: 'Pulseem',
+        period: 'May 2026 - Present',
+        location: 'Remote',
+        description: 'Building features for a multi-tenant marketing automation SaaS that runs email, SMS and WhatsApp campaigns for businesses.',
+        achievements: [
+            'Built an AI customer-service assistant with a knowledge base, test chat and analytics, plus an AI proxy with per-account usage quotas.',
+            'Developed a WhatsApp Business chat inbox with combined filters (group, campaign, tag, agent, date) and agent team management.',
+            'Built the backend for a drag-and-drop email and landing-page designer: saved blocks, template gallery, optimistic concurrency and server-side thumbnail rendering with Puppeteer.',
+            'Delivered English and Hebrew (right-to-left) localisation for the automation editor, multilingual back-office content and WCAG accessibility fixes.',
+            'Built public API endpoints for campaigns and contacts documented in Swagger, and dynamic customer segments driven by page-view events.'
+        ],
+        tech: ['C#', 'ASP.NET Web API', 'SQL Server', 'React', 'Node.js', 'JavaScript', 'LLM APIs', 'Puppeteer', 'Swagger']
+    },
+    {
         role: 'Senior Engineer',
         company: 'Celestial Systems Inc.',
-        period: 'May 2021 - Present',
+        period: 'May 2021 - Apr 2026',
         location: 'Noida, India',
         description: 'Leading the frontend development team in building enterprise-level React applications.',
         achievements: [
@@ -48,13 +66,13 @@ export const PROFESSIONAL_EXPERIENCE = [
         achievements: [
             'Built a drag-and-drop website builder platform with reusable component libraries.',
             'Focused on scalability and maintainability, ensuring long-term product evolution.',
-            'Collaborated with UX teams to enhance user flows and responsivedesign practices.'
+            'Collaborated with UX teams to enhance user flows and responsive design practices.'
         ],
         tech: ['React', 'Redux', 'Node.js', 'MongoDB', 'Material UI']
     }
 ];
 
-export const PORTFOLIO_HEADING = 'Transforming business requirements into scalable modern applications with 5 years of expertise in building enterprise-level solutions.'
+export const PORTFOLIO_HEADING = 'Transforming business requirements into scalable modern applications with 6+ years of expertise in building enterprise-level and AI-driven solutions.'
 export const PROJECT_DATA = [
     {
       title: 'ReplyDesk — AI Customer Inbox (Open Source)',
@@ -77,7 +95,7 @@ export const PROJECT_DATA = [
     {
       title: '360 Learning — Collaborative Learning Platform',
       description:
-        'Built complex UI for Admin Dashboard flow, added class management features, learner apporval flow and third-party integrations.',
+        'Built complex UI for Admin Dashboard flow, added class management features, learner approval flow and third-party integrations.',
       image: '/images/360_Learning.png',
       tags: ['React.js', 'TypeScript', 'GraphQL', 'Node.js', 'PostgreSQL'],
       demo: 'https://360learning.com',
@@ -122,6 +140,7 @@ export const PROJECT_DATA = [
   ];
 
 export const ADDITIONAL_SKILLS = [
+    { name: 'AI-Driven Solutions', icon: faRobot },
     { name: 'Performance Optimization', icon: faTachometerAlt },
     { name: 'Responsive Design', icon: faMobileAlt },
     { name: 'SEO', icon: faSearch },

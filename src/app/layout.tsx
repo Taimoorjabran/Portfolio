@@ -5,8 +5,8 @@ import { config } from '@fortawesome/fontawesome-svg-core';
 config.autoAddCss = false;
 
 export const metadata: Metadata = {
-  title: "Taimoor Jabran - Software Engineer Portfolio",
-  description: "A professional portfolio showcasing the skills and experience of Taimoor Jabran, a Software Engineer.",
+  title: "Taimoor Jabran - Senior Software Engineer Portfolio",
+  description: "Portfolio of Taimoor Jabran, a Senior Software Engineer with 6+ years of experience building scalable web applications and AI-driven solutions.",
 };
 
 

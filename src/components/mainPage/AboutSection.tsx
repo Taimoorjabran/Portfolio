@@ -47,7 +47,8 @@ const AboutSection: React.FC = () => {
                 'React.js', 'Next.js', 'JavaScript (ES6+)', 'TypeScript', 'Redux Toolkit', 'Node.js',
                 'Express', 'MongoDB', 'Socket.IO', 'Salesforce', 'BigCommerce', 'Tailwind CSS',
                 'Material UI', 'HTML5', 'CSS/SASS/LESS', 'Jest', 'React Testing Library',
-                'Webpack', 'Vite', 'Babel', 'CI/CD', 'Docker', 'AWS'
+                'Webpack', 'Vite', 'Babel', 'CI/CD', 'Docker', 'AWS',
+                'Python', '.NET (C#)', 'PostgreSQL', 'Supabase', 'OpenAI / Claude APIs', 'RAG / LLMs'
               ].map((tech, index) => (
                 <span
                   key={index}
