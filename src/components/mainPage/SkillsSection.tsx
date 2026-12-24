@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import * as echarts from 'echarts';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ADDITIONAL_SKILLS, SKILL_GROUPS, SKILL_RADAR } from '@/app/constants';
+import Backdrop from '@/components/ui/Backdrop';
 
 
 
@@ -55,7 +56,8 @@ const SkillsSection: React.FC = () => {
   }, []);
 
   return (
-    <section id="skills" className="py-20 bg-gray-50">
+    <section id="skills" className="py-20 relative isolate overflow-hidden">
+      <Backdrop variant="mesh" />
       <div className="container mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-800">
           Technical <span className="text-blue-600">Skills</span>

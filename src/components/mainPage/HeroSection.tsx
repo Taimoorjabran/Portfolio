@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { PORTFOLIO_HEADING } from '@/app/constants';
+import Backdrop from '@/components/ui/Backdrop';
 
 
 interface HeroSectionProps {
@@ -28,7 +29,8 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollToSection }) => {
   }, []);
 
   return (
-    <section id="hero" className="pt-24 md:pt-0 relative bg-gradient-to-br from-gray-900 via-blue-900 to-black" style={{ minHeight: '100vh' }}>
+    <section id="hero" className="pt-24 md:pt-0 relative isolate overflow-hidden bg-gradient-to-br from-gray-900 via-blue-900 to-black" style={{ minHeight: '100vh' }}>
+      <Backdrop variant="dark" />
       <div className="absolute inset-0 z-0 overflow-hidden">
         {/* Background Image using next/image */}
         {/* <Image
@@ -45,7 +47,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollToSection }) => {
         <div className="flex flex-col md:flex-row items-center justify-between">
           <div className="md:w-3/5 text-center md:text-left text-white">
             <div className="inline-block px-4 py-2 bg-blue-600/20 rounded-full mb-6">
-              <span className="text-blue-400 font-semibold">Open to Senior Full-Stack, Frontend and AI Engineering roles</span>
+              <span className="text-blue-400 font-semibold">Open to senior roles and AI consulting projects</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
               <span className="bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">Taimoor Jabran</span>

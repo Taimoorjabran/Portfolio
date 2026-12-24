@@ -5,7 +5,8 @@ import { ReactNode, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faHome, faBars, faTimes, faChartBar, faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
+import { faHome, faBars, faTimes, faChartBar, faSignOutAlt, faUser } from '@fortawesome/free-solid-svg-icons';
+import Backdrop from '@/components/ui/Backdrop';
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -13,10 +14,11 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
 
   const navItems = [
     { name: 'Dashboard', href: '/dashboard', icon: faHome },
+    { name: 'Profile', href: '/dashboard/profile', icon: faUser },
   ];
 
   return (
-    <div className="min-h-screen flex bg-gray-50 font-sans">
+    <div className="min-h-screen flex font-sans">
       {isSidebarOpen && (
         <div
           className="fixed inset-0 bg-black bg-opacity-50 z-30 lg:hidden" // z-index higher than sidebar
@@ -24,7 +26,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         ></div>
       )}
       <aside
-        className={`fixed inset-y-0 left-0 w-64 bg-gray-800 text-white flex flex-col p-6 shadow-2xl z-40
+        className={`fixed inset-y-0 left-0 w-64 bg-gradient-to-b from-slate-900 via-slate-900 to-indigo-950 text-white flex flex-col p-6 shadow-2xl z-40
                    transform transition-transform duration-300 ease-in-out
                    ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}
                    lg:relative lg:translate-x-0 lg:flex-shrink-0 lg:shadow-none`} // Hide on mobile by default, slide in, always visible on large screens
@@ -73,7 +75,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           </button>
         </div>
       </aside>
-      <main className="flex-1 p-6 md:p-8 overflow-auto"> {/* Adjusted padding */}
+      <main className="flex-1 p-6 md:p-8 overflow-auto relative isolate">
+        <Backdrop variant="mesh" />
         <div className="flex justify-start mb-6 lg:hidden">
           <button
             onClick={() => setIsSidebarOpen(true)}

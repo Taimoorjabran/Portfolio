@@ -2,17 +2,19 @@ import React from 'react';
 import { faCheckCircle } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { KEY_STRENGTHS, NOTABLE_CONTRIBUTIONS, PROFESSIONAL_SUMMARY, TECH_STACK } from '@/app/constants';
+import Backdrop from '@/components/ui/Backdrop';
 
 
 
 const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="py-20 bg-gray-50">
+    <section id="about" className="py-20 relative isolate overflow-hidden">
+      <Backdrop variant="mesh" />
       <div className="container mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-800">
           Professional <span className="text-blue-600">Summary</span>
         </h2>
-        <div className="bg-white rounded-xl shadow-lg p-8 md:p-10 max-w-4xl mx-auto">
+        <div className="bg-white/85 backdrop-blur-md ring-1 ring-white/70 rounded-2xl shadow-xl p-8 md:p-10 max-w-4xl mx-auto">
           <p className="text-lg text-gray-700 mb-8 leading-relaxed">
             {PROFESSIONAL_SUMMARY}
           </p>

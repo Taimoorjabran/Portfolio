@@ -93,6 +93,15 @@ export const PROJECT_DATA = [
       github: 'https://github.com/Taimoorjabran/replydesk',
     },
     {
+      title: 'Pulseem — Marketing Automation SaaS',
+      description:
+        'Owned the pop-up, SMS, newsletter, WhatsApp and billing modules of a multi-tenant marketing platform. Built an AI campaign generator on the Claude API, a RAG-style assistant and token management for the platform\'s MCP integration.',
+      image: '/images/pulseem.png',
+      tags: ['React', 'C# / ASP.NET', 'SQL Server', 'Node.js', 'Claude API', 'MCP'],
+      demo: 'https://site.pulseem.com/',
+      github: '#',
+    },
+    {
       title: 'Kinexis — Enterprise Integration Platform',
       description:
         'Built complex UI to manage Salesforce, BigCommerce, and third-party integrations. Implemented OAuth 2.0 PKCE flows and an activity dashboard with real-time notifications.',
@@ -135,15 +144,6 @@ export const PROJECT_DATA = [
       image: '/images/SQLDM.png',
       tags: ['React', 'Redux', 'Material UI', 'React charts'],
       demo: 'https://www.idera.com/products/sql-diagnostic-manager',
-      github: '#',
-    },
-    {
-      title: '360 View — Virtual Tour Platform',
-      description:
-        'Built a mobile-first 360° virtual tour app where users explore spaces in full 360° view, with form data capture and smooth media playback.',
-      image: '/images/360_View.png',
-      tags: ['React', 'Redux', 'CSS', 'Firebase'],
-      demo: '#',
       github: '#',
     },
   ];

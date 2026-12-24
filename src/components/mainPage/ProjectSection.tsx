@@ -3,10 +3,12 @@ import ProjectCard from './ProjectCard';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { PROJECT_DATA } from '@/app/constants';
+import Backdrop from '@/components/ui/Backdrop';
 
 const ProjectsSection: React.FC = () => {
   return (
-    <section id="projects" className="py-20">
+    <section id="projects" className="py-20 relative isolate overflow-hidden">
+      <Backdrop variant="dots" />
       <div className="container mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-800">
           Featured <span className="text-blue-600">Projects</span>

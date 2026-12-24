@@ -10,6 +10,8 @@ import BackToTopButton from '../components/mainPage/BackToTopButton';
 import ContactSection from '@/components/mainPage/ContactSection';
 import Footer from '@/components/mainPage/Footer';
 import ExperienceSection from '@/components/mainPage/ExperienceSection';
+import ConsultingSection from '@/components/mainPage/ConsultingSection';
+import DemoSection from '@/components/mainPage/DemoSection';
 
 const Home: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -43,6 +45,8 @@ const Home: React.FC = () => {
       <HeroSection scrollToSection={scrollToSection} />
       <AboutSection />
       <ProjectsSection />
+      <ConsultingSection scrollToSection={scrollToSection} />
+      <DemoSection scrollToSection={scrollToSection} />
       <SkillsSection />
       <ExperienceSection />
       <ContactSection />
