@@ -1,3 +1,6 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
+import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import React from 'react';
 import Image from 'next/image';
 
@@ -44,7 +47,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, image, ta
               rel="noopener noreferrer"
               className="text-blue-600 hover:text-blue-800 font-medium flex items-center cursor-pointer"
             >
-              <i className="fas fa-external-link-alt mr-2"></i>
+              <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="mr-2 h-3.5 w-3.5" />
               Live Demo
             </a>
           )}
@@ -55,7 +58,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ title, description, image, ta
               rel="noopener noreferrer"
               className="text-gray-700 hover:text-gray-900 font-medium flex items-center cursor-pointer"
             >
-              <i className="fab fa-github mr-2"></i>
+              <FontAwesomeIcon icon={faGithub} className="mr-2 h-4 w-4" />
               GitHub
             </a>
           )}

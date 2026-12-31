@@ -63,7 +63,13 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             ))}
           </ul>
         </nav>
-        <div className="mt-auto pt-8 border-t border-gray-700">
+        <div className="mt-auto pt-8 border-t border-gray-700 space-y-3">
+          <Link
+            href="/"
+            className="flex items-center justify-center w-full rounded-lg border border-white/15 px-5 py-3 text-gray-200 hover:bg-white/10 hover:text-white transition-colors"
+          >
+            ← Back to website
+          </Link>
           <button
             onClick={() => signOut()}
             className="flex items-center justify-center w-full bg-gradient-to-r from-green-500 to-green-600 text-white px-5 py-3 rounded-lg shadow-lg

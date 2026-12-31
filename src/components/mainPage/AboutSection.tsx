@@ -1,8 +1,9 @@
 import React from 'react';
-import { faCheckCircle } from '@fortawesome/free-solid-svg-icons';
+import { faCheckCircle, faTrophy } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { KEY_STRENGTHS, NOTABLE_CONTRIBUTIONS, PROFESSIONAL_SUMMARY, TECH_STACK } from '@/app/constants';
 import Backdrop from '@/components/ui/Backdrop';
+import SectionHeading from '@/components/site/SectionHeading';
 
 
 
@@ -11,9 +12,7 @@ const AboutSection: React.FC = () => {
     <section id="about" className="py-20 relative isolate overflow-hidden">
       <Backdrop variant="mesh" />
       <div className="container mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-800">
-          Professional <span className="text-blue-600">Summary</span>
-        </h2>
+        <SectionHeading eyebrow="About" title="Professional" accent="summary" />
         <div className="bg-white/85 backdrop-blur-md ring-1 ring-white/70 rounded-2xl shadow-xl p-8 md:p-10 max-w-4xl mx-auto">
           <p className="text-lg text-gray-700 mb-8 leading-relaxed">
             {PROFESSIONAL_SUMMARY}
@@ -35,7 +34,7 @@ const AboutSection: React.FC = () => {
               <ul className="space-y-3">
                 {NOTABLE_CONTRIBUTIONS.map((item, index) => (
                   <li key={index} className="flex items-start">
-                    <i className="fas fa-trophy text-blue-600 mt-1 mr-3"></i>
+                    <FontAwesomeIcon icon={faTrophy} className="text-blue-600 mt-1 mr-3" />
                     <span className="text-gray-700">{item}</span>
                   </li>
                 ))}

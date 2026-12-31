@@ -9,7 +9,7 @@ export default async function Page() {
   if (session) redirect('/dashboard');
 
   return (
-    <div className="min-h-screen relative isolate overflow-hidden px-4 py-10">
+    <div className="min-h-screen relative isolate overflow-hidden px-4 pt-24 pb-16">
       <Backdrop variant="mesh" />
       <LoginForm />
     </div>

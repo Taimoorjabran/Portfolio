@@ -1,8 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import * as echarts from 'echarts';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faScrewdriverWrench } from '@fortawesome/free-solid-svg-icons';
 import { ADDITIONAL_SKILLS, SKILL_GROUPS, SKILL_RADAR } from '@/app/constants';
 import Backdrop from '@/components/ui/Backdrop';
+import SectionHeading from '@/components/site/SectionHeading';
 
 
 
@@ -59,9 +61,7 @@ const SkillsSection: React.FC = () => {
     <section id="skills" className="py-20 relative isolate overflow-hidden">
       <Backdrop variant="mesh" />
       <div className="container mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-800">
-          Technical <span className="text-blue-600">Skills</span>
-        </h2>
+        <SectionHeading eyebrow="Capabilities" title="Technical" accent="skills" />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           <div ref={skillChartRef} className="w-full h-96 lg:sticky lg:top-24"></div>
           <div>
@@ -93,7 +93,7 @@ const SkillsSection: React.FC = () => {
             </div>
             <div className="mt-12">
               <h3 className="text-xl font-semibold mb-6 text-gray-800 flex items-center">
-                <i className="fas fa-tools text-blue-600 mr-3"></i>
+                <FontAwesomeIcon icon={faScrewdriverWrench} className="text-blue-600 mr-3" />
                 Additional Skills
               </h3>
               <div className="flex flex-wrap gap-4">

@@ -50,9 +50,9 @@ const SignupPage = () => {
   };
   
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 relative isolate overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center px-4 pt-24 pb-16 relative isolate overflow-hidden">
       <Backdrop variant="mesh" />
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
+      <div className="w-full max-w-md rounded-2xl border border-white/70 bg-white/85 backdrop-blur-xl shadow-xl p-8">
         <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">Create an Account</h2>
 
         {error && <p className="text-red-500 text-sm text-center mb-4">{error}</p>}

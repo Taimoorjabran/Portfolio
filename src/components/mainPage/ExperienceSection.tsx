@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheckCircle, faDownload } from '@fortawesome/free-solid-svg-icons';
 import { PROFESSIONAL_EXPERIENCE } from '@/app/constants';
 import Backdrop from '@/components/ui/Backdrop';
+import SectionHeading from '@/components/site/SectionHeading';
 
 
 const ExperienceSection: React.FC = () => {
@@ -12,9 +13,7 @@ const ExperienceSection: React.FC = () => {
         <section id="experience" className="py-20 relative isolate overflow-hidden">
       <Backdrop variant="dots" />
             <div className="container mx-auto px-6">
-                <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-800 dark:text-gray-100">
-                    Professional <span className="text-blue-600">Experience</span>
-                </h2>
+                <SectionHeading eyebrow="Career" title="Professional" accent="experience" />
 
                 <div className="max-w-4xl mx-auto">
                     {PROFESSIONAL_EXPERIENCE.map((experience, index) => (

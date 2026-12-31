@@ -4,15 +4,14 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { PROJECT_DATA } from '@/app/constants';
 import Backdrop from '@/components/ui/Backdrop';
+import SectionHeading from '@/components/site/SectionHeading';
 
 const ProjectsSection: React.FC = () => {
   return (
     <section id="projects" className="py-20 relative isolate overflow-hidden">
       <Backdrop variant="dots" />
       <div className="container mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-800">
-          Featured <span className="text-blue-600">Projects</span>
-        </h2>
+        <SectionHeading eyebrow="Selected work" title="Featured" accent="projects" subtitle="AI products, SaaS platforms and commerce builds, from idea to production." />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {PROJECT_DATA.map((project, index) => (
             <ProjectCard key={index} {...project} />
