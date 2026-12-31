@@ -45,8 +45,23 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy on Koyeb (free)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app runs a custom Express + Socket.IO server (`server.ts`) for live chat, so it needs a host
+that keeps a Node process running. Serverless hosts such as Vercel can't run it.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. In Koyeb, create a **Web Service** from this GitHub repository (branch `main`), builder **Buildpack**.
+2. Build command `npm run build`, run command `npm start`, exposed port **8000** (HTTP, path `/`).
+3. Instance **Free**, region Frankfurt or Washington, D.C.
+4. Add the environment variables from the table above. Set `NEXTAUTH_URL` to the service URL Koyeb
+   gives you, for example `https://portfolio-yourname.koyeb.app`, and mark keys as secrets.
+5. In MongoDB Atlas → Network Access, allow `0.0.0.0/0`: free hosts have no fixed outbound IP.
+
+The free instance sleeps after an hour without traffic and wakes on the next request in a few seconds.
+
+### Reset emails with Brevo (free)
+
+1. Create a free Brevo account and add your address under **Senders, domains & dedicated IPs → Senders**;
+   confirm the code Brevo emails you.
+2. Create a key under **SMTP & API → API keys**.
+3. Set `BREVO_API_KEY` to that key and `EMAIL_FROM` to `Your Name <the-verified-address>`.
