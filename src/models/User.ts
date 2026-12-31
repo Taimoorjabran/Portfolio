@@ -8,6 +8,9 @@ export interface IUser extends Document {
   name?: string;
   avatarUrl?: string;
   lastChattedWith?: string,
+  resetPasswordTokenHash?: string;
+  resetPasswordExpires?: Date;
+  resetPasswordRequestedAt?: Date;
 }
 
 const userSchema = new Schema<IUser>({
@@ -16,6 +19,9 @@ const userSchema = new Schema<IUser>({
   password: { type: String, required: true },
   lastChattedWith: String,
   avatarUrl: String,
+  resetPasswordTokenHash: { type: String, index: true, sparse: true },
+  resetPasswordExpires: Date,
+  resetPasswordRequestedAt: Date,
   role: {
     type: String,
     enum: ['admin', 'user'],

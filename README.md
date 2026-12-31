@@ -20,6 +20,22 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Environment variables
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `MONGODB_URI` | yes | MongoDB connection string |
+| `NEXTAUTH_SECRET` | yes | Signs NextAuth session tokens |
+| `NEXTAUTH_URL` | yes in production | Public site URL, also used in password reset links |
+| `JWT_SECRET` | for `/api/auth/login` | Signs the legacy JWT login token |
+| `EMAIL_FROM` | for password reset email | Sender, e.g. `Taimoor Jabran <you@example.com>` |
+| `BREVO_API_KEY` or `RESEND_API_KEY` | for password reset email | Email provider API key |
+
+Password reset: `/user/forgot-password` emails a one-time link that expires after 30 minutes.
+Without an email provider, the link is printed in the server log in development and not sent in production.
+Brevo's free plan can send from a single verified address (such as a Gmail address) without owning a domain;
+Resend needs a verified domain to email anyone other than the account owner.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

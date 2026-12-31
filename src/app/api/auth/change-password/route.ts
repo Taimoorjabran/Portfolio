@@ -4,16 +4,12 @@ import { z } from 'zod';
 import { getSession } from '@/lib/auth';
 import dbConnect from '@/lib/dbConnect';
 import User from '@/models/User';
+import { newPasswordSchema } from '@/lib/passwordRules';
 
 const schema = z
   .object({
     currentPassword: z.string().min(1, 'Enter your current password'),
-    newPassword: z
-      .string()
-      .min(8, 'Use at least 8 characters')
-      .max(128, 'Use at most 128 characters')
-      .regex(/[A-Za-z]/, 'Include at least one letter')
-      .regex(/[0-9]/, 'Include at least one number'),
+    newPassword: newPasswordSchema,
     confirmPassword: z.string(),
   })
   .refine((d) => d.newPassword === d.confirmPassword, {
