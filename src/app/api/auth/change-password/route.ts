@@ -57,8 +57,8 @@ export async function POST(req: Request) {
     );
   }
 
-  user.password = await bcrypt.hash(parsed.data.newPassword, 10);
-  await user.save();
+  // Update only the password: a full save() fails for older accounts missing newer required fields.
+  await User.updateOne({ _id: user._id }, { $set: { password: await bcrypt.hash(parsed.data.newPassword, 10) } });
 
   return NextResponse.json({ message: 'Password updated' });
 }

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 import dbConnect from '@/lib/dbConnect';
+import User from '@/models/User';
 import { newPasswordSchema } from '@/lib/passwordRules';
 import { findUserByResetToken } from '@/lib/resetToken';
 
@@ -47,10 +48,18 @@ export async function POST(req: Request) {
     );
   }
 
-  user.password = await bcrypt.hash(parsed.data.newPassword, 10);
-  user.resetPasswordTokenHash = undefined;
-  user.resetPasswordExpires = undefined;
-  await user.save();
+  const password = await bcrypt.hash(parsed.data.newPassword, 10);
+  // Match the token hash too, so the same link can't be used twice even by two requests at once.
+  const result = await User.updateOne(
+    { _id: user._id, resetPasswordTokenHash: user.resetPasswordTokenHash },
+    { $set: { password }, $unset: { resetPasswordTokenHash: 1, resetPasswordExpires: 1 } },
+  );
+  if (result.modifiedCount !== 1) {
+    return NextResponse.json(
+      { message: 'This reset link is invalid or has expired. Request a new one.', field: 'token' },
+      { status: 400 },
+    );
+  }
 
   return NextResponse.json({ message: 'Password updated. You can now sign in.' });
 }

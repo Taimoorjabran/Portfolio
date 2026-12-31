@@ -60,10 +60,26 @@ export async function POST(req: NextRequest) {
   }
 
   const { token, hash } = createResetToken();
-  user.resetPasswordTokenHash = hash;
-  user.resetPasswordExpires = new Date(now + RESET_TOKEN_TTL_MINUTES * 60 * 1000);
-  user.resetPasswordRequestedAt = new Date(now);
-  await user.save();
+  // Update only these fields: a full save() would re-validate the whole document and fail
+  // for older accounts that are missing fields added to the schema later (such as name).
+  try {
+    await User.updateOne(
+      { _id: user._id },
+      {
+        $set: {
+          resetPasswordTokenHash: hash,
+          resetPasswordExpires: new Date(now + RESET_TOKEN_TTL_MINUTES * 60 * 1000),
+          resetPasswordRequestedAt: new Date(now),
+        },
+      },
+    );
+  } catch (err) {
+    console.error('Forgot-password update error:', err);
+    return NextResponse.json(
+      { message: 'Password reset is temporarily unavailable. Please try again in a few minutes.' },
+      { status: 503 },
+    );
+  }
 
   const link = `${baseUrl(req)}/user/reset-password?token=${token}`;
   const firstName = user.name ? user.name.split(' ')[0] : 'there';
