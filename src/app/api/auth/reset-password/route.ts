@@ -29,8 +29,17 @@ export async function POST(req: Request) {
     return NextResponse.json({ message: issue.message, field: issue.path[0] }, { status: 400 });
   }
 
-  await dbConnect();
-  const user = await findUserByResetToken(parsed.data.token);
+  let user;
+  try {
+    await dbConnect();
+    user = await findUserByResetToken(parsed.data.token);
+  } catch (err) {
+    console.error('Reset-password database error:', err);
+    return NextResponse.json(
+      { message: 'Password reset is temporarily unavailable. Please try again in a few minutes.' },
+      { status: 503 },
+    );
+  }
   if (!user) {
     return NextResponse.json(
       { message: 'This reset link is invalid or has expired. Request a new one.', field: 'token' },

@@ -40,8 +40,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: parsed.error.issues[0].message }, { status: 400 });
   }
 
-  await dbConnect();
-  const user = await User.findOne({ email: parsed.data.email });
+  let user;
+  try {
+    await dbConnect();
+    user = await User.findOne({ email: parsed.data.email });
+  } catch (err) {
+    console.error('Forgot-password database error:', err);
+    return NextResponse.json(
+      { message: 'Password reset is temporarily unavailable. Please try again in a few minutes.' },
+      { status: 503 },
+    );
+  }
   if (!user) return NextResponse.json(GENERIC_REPLY);
 
   const now = Date.now();

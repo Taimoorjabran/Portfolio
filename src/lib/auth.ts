@@ -24,8 +24,15 @@ export const authOptions: NextAuthOptions = {
           throw new Error('Missing email or password');
         }
 
-        await dbConnect();
-        const user = await User.findOne({ email: credentials.email });
+        let user;
+        try {
+          await dbConnect();
+          user = await User.findOne({ email: credentials.email });
+        } catch (err) {
+          // Never show database details (hostnames, driver errors) on the sign-in form.
+          console.error('Sign-in database error:', err);
+          throw new Error('Sign-in is temporarily unavailable. Please try again in a few minutes.');
+        }
 
         if (!user) {
           throw new Error('Invalid email or password');
