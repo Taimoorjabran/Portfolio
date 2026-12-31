@@ -36,6 +36,9 @@ export default function ChatBox({ currentUser, initialChatWith, users }: ChatBox
   const [messages, setMessages] = useState<Message[]>([]);
   const [typingUser, setTypingUser] = useState<string | null>(null);
   const [onlineUsers, setOnlineUsers] = useState<string[]>([]);
+  const [chatError, setChatError] = useState<string | null>(null);
+  const chatWithRef = useRef(chatWith);
+  chatWithRef.current = chatWith;
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -46,15 +49,15 @@ export default function ChatBox({ currentUser, initialChatWith, users }: ChatBox
   const sendMessage = useCallback(() => {
     if (!socket || !message.trim()) return;
 
-    const msgPayload = { sender: currentUser?.email, recipient: chatWith, message };
-    socket.emit('send_message', msgPayload);
+    setChatError(null);
+    socket.emit('send_message', { recipient: chatWith, message: message.trim() });
     setMessage('');
     scrollToBottom();
-  }, [message, currentUser?.email, chatWith]);
+  }, [message, chatWith]);
 
   const handleTyping = useCallback(() => {
     if (socket) {
-      socket.emit('typing', { sender: currentUser?.email, recipient: chatWith });
+      socket.emit('typing', { recipient: chatWith });
 
       if (typingTimeoutRef.current) {
         clearTimeout(typingTimeoutRef.current);
@@ -63,15 +66,19 @@ export default function ChatBox({ currentUser, initialChatWith, users }: ChatBox
         setTypingUser(null);
       }, 2500);
     }
-  }, [currentUser?.email, chatWith]);
+  }, [chatWith]);
 
 
   useEffect(() => {
     if (!socket) {
-      socket = io(process.env.NEXT_PUBLIC_NEXTAUTH_URL, {
-        path: '/api/socket',
-        query: { email: currentUser?.email },
+      // Same origin, so the browser sends the session cookie; the server identifies the user from it.
+      socket = io({ path: '/api/socket', withCredentials: true });
+
+      socket.on('connect_error', (err) => {
+        setChatError(err.message === 'unauthorized' ? 'Your session expired. Please sign in again.' : 'Chat is offline, retrying…');
       });
+
+      socket.on('chat_error', (text: string) => setChatError(text));
 
       socket.on('connect', () => {
         console.log('Connected to socket:', socket?.id);
@@ -83,9 +90,10 @@ export default function ChatBox({ currentUser, initialChatWith, users }: ChatBox
             return prevMessages;
           }
 
+          const other = chatWithRef.current;
           if (
-            (msg.sender === currentUser?.email && msg.recipient === chatWith) ||
-            (msg.sender === chatWith && msg.recipient === currentUser?.email)
+            (msg.sender === currentUser?.email && msg.recipient === other) ||
+            (msg.sender === other && msg.recipient === currentUser?.email)
           ) {
             return [...prevMessages, msg];
           }
@@ -95,7 +103,7 @@ export default function ChatBox({ currentUser, initialChatWith, users }: ChatBox
       });
 
       socket.on('typing', (senderEmail: string) => {
-        if (senderEmail === chatWith) {
+        if (senderEmail === chatWithRef.current) {
           setTypingUser(senderEmail);
           if (typingTimeoutRef.current) {
             clearTimeout(typingTimeoutRef.current);
@@ -124,12 +132,13 @@ export default function ChatBox({ currentUser, initialChatWith, users }: ChatBox
         clearTimeout(typingTimeoutRef.current);
       }
     };
-  }, [currentUser?.email, chatWith]);
+  }, [currentUser?.email]);
 
   useEffect(() => {
     const fetchMessages = async () => {
       try {
-        const res = await fetch(`/api/messages?userEmail=${currentUser?.email}&otherEmail=${chatWith}`);
+        if (!chatWith) return;
+        const res = await fetch(`/api/messages?otherEmail=${encodeURIComponent(chatWith)}`);
         if (!res.ok) {
           throw new Error(`Error fetching messages: ${res.statusText}`);
         }
@@ -198,7 +207,7 @@ export default function ChatBox({ currentUser, initialChatWith, users }: ChatBox
             :
             (<div className="appearance-none bg-blue-700 text-white py-2 pl-4 pr-10 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400 transition-colors">
               {enrichedUsers.map((user) => (
-                <p>{user.name || user.email} {user.online ? '🟢' : '⚪'}</p>
+                <p key={user._id || user.email}>{user.name || user.email} {user.online ? '🟢' : '⚪'}</p>
               ))}
             </div>
             )}
@@ -244,6 +253,10 @@ export default function ChatBox({ currentUser, initialChatWith, users }: ChatBox
         </div>
       </div>
 
+      {chatError && (
+        <div role="alert" className="p-2 text-sm text-red-700 bg-red-50 border-t border-red-200">{chatError}</div>
+      )}
+
       {typingUser && typingUser === chatWith && (
         <div className="p-2 text-sm text-gray-600 italic bg-gray-100 border-t border-gray-200">
           {chatWithDisplayName} is typing...
@@ -264,6 +277,7 @@ export default function ChatBox({ currentUser, initialChatWith, users }: ChatBox
               sendMessage();
             }
           }}
+          maxLength={2000}
           className="flex-1 border border-gray-300 rounded-full px-5 py-2 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-200"
           placeholder="Send a message..."
         />

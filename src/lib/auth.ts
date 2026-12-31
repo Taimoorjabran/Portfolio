@@ -28,12 +28,12 @@ export const authOptions: NextAuthOptions = {
         const user = await User.findOne({ email: credentials.email });
 
         if (!user) {
-          throw new Error('No user found');
+          throw new Error('Invalid email or password');
         }
 
         const isValid = await compare(credentials.password, user.password);
         if (!isValid) {
-          throw new Error('Invalid password');
+          throw new Error('Invalid email or password');
         }
 
         return {

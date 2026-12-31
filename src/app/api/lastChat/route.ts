@@ -1,22 +1,30 @@
 import { NextResponse } from 'next/server';
+import { getSession } from '@/lib/auth';
 import dbConnect from '@/lib/dbConnect';
 import User from '@/models/User';
 
+// Remembers who the signed-in user last chatted with.
 export async function POST(req: Request) {
-  const body = await req.json();
-  const { email, lastChattedWith } = body;
+  const session = await getSession();
+  const me = session?.user?.email;
+  if (!me) return NextResponse.json({ success: false, error: 'Please sign in' }, { status: 401 });
+
+  let lastChattedWith: unknown;
+  try {
+    ({ lastChattedWith } = await req.json());
+  } catch {
+    return NextResponse.json({ success: false, error: 'Invalid request' }, { status: 400 });
+  }
+  if (typeof lastChattedWith !== 'string' || lastChattedWith.length > 254) {
+    return NextResponse.json({ success: false, error: 'Invalid lastChattedWith' }, { status: 400 });
+  }
 
   try {
     await dbConnect();
-    await User.findOneAndUpdate(
-      { email },
-      { lastChattedWith },
-      { new: true, upsert: false }
-    );
-
+    await User.updateOne({ email: me }, { lastChattedWith });
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Failed to update lastChattedWith:', error);
-    return NextResponse.json({ success: false, error: error }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Server error' }, { status: 500 });
   }
 }

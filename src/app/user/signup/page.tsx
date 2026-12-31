@@ -9,7 +9,6 @@ const SignupPage = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('user');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -22,7 +21,7 @@ const SignupPage = () => {
     try {
       const res = await fetch('/api/auth/signup', {
         method: 'POST',
-        body: JSON.stringify({ name, email, password, role }),
+        body: JSON.stringify({ name, email, password }),
         headers: { 'Content-Type': 'application/json' },
       });
   
@@ -89,6 +88,7 @@ const SignupPage = () => {
               onChange={(e) => setPassword(e.target.value)}
               required
             />
+            <p className="mt-1 text-xs text-gray-500">At least 8 characters with a letter and a number</p>
           </div>
 
           <button
