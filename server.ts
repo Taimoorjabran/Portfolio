@@ -58,9 +58,13 @@ app.prepare().then(() => {
   io.use(async (socket, nextFn) => {
     try {
       const req = socket.request;
+      const cookies = parseCookies(req.headers.cookie);
+      // NextAuth prefixes the cookie with __Secure- on https; accept whichever one the browser sent.
+      const secureCookie = Object.keys(cookies).some((n) => n.startsWith('__Secure-next-auth.session-token'));
       const token = await getToken({
-        req: { headers: req.headers, cookies: parseCookies(req.headers.cookie) } as never,
+        req: { headers: req.headers, cookies } as never,
         secret: process.env.NEXTAUTH_SECRET,
+        secureCookie,
       });
       if (!token?.email) return nextFn(new Error('unauthorized'));
       const identity: Identity = {
