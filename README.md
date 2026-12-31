@@ -45,19 +45,18 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Koyeb (free)
+## Deploy on Render (free)
 
 The app runs a custom Express + Socket.IO server (`server.ts`) for live chat, so it needs a host
 that keeps a Node process running. Serverless hosts such as Vercel can't run it.
 
-1. In Koyeb, create a **Web Service** from this GitHub repository (branch `main`), builder **Buildpack**.
-2. Build command `npm run build`, run command `npm start`, exposed port **8000** (HTTP, path `/`).
-3. Instance **Free**, region Frankfurt or Washington, D.C.
-4. Add the environment variables from the table above. Set `NEXTAUTH_URL` to the service URL Koyeb
-   gives you, for example `https://portfolio-yourname.koyeb.app`, and mark keys as secrets.
-5. In MongoDB Atlas → Network Access, allow `0.0.0.0/0`: free hosts have no fixed outbound IP.
+1. In Render, create a **Web Service** from this GitHub repository (branch `main`), runtime **Node**.
+2. Build command `npm install && npm run build`, start command `npm start`, instance type **Free**.
+3. Add the environment variables from the table above. Set `NEXTAUTH_URL` to the service URL,
+   for example `https://portfolio-d1ry.onrender.com`.
+4. In MongoDB Atlas → Network Access, allow `0.0.0.0/0`: free hosts have no fixed outbound IP.
 
-The free instance sleeps after an hour without traffic and wakes on the next request in a few seconds.
+The free instance sleeps after 15 minutes without traffic and takes about a minute to wake.
 
 ### Reset emails with Brevo (free)
 
