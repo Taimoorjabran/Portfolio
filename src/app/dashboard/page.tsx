@@ -144,7 +144,18 @@ export default async function DashboardPage() {
       <div>
         {users.length > 0 ? (
           <ChatBox
-            currentUser={currentUser}
+            currentUser={
+              currentUser
+                ? {
+                    // Only what the chat needs: never send the password or reset-token hashes to the browser.
+                    _id: currentUser._id.toString(),
+                    email: currentUser.email,
+                    name: currentUser.name,
+                    avatarUrl: currentUser.avatarUrl,
+                    role: currentUser.role,
+                  }
+                : null
+            }
             initialChatWith={chatWithEmail}
             users={users}
           />

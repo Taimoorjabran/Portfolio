@@ -1,13 +1,5 @@
 import mongoose from 'mongoose';
 
-const MONGODB_URI = process.env.MONGODB_URI;
-
-if (!MONGODB_URI) {
-  throw new Error(
-    'Please define the MONGODB_URI environment variable inside .env.local'
-  );
-}
-
 // type for cached connection
 interface CachedConnection {
   conn: typeof mongoose | null;
@@ -35,13 +27,18 @@ async function dbConnect() {
   }
 
   if (!cached.promise) {
+    // Checked here, not at import time, so `next build` can load route modules without database settings.
+    const MONGODB_URI = process.env.MONGODB_URI;
+    if (!MONGODB_URI) {
+      throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
+    }
     const opts = {
       bufferCommands: false,
       // Fail fast instead of hanging the request when the database is unreachable.
       serverSelectionTimeoutMS: 8000,
     };
 
-    cached.promise = mongoose.connect(MONGODB_URI!, opts).then((mongoose) => {
+    cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
       return mongoose;
     });
   }
