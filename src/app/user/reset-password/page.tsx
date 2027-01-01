@@ -9,9 +9,10 @@ export const dynamic = 'force-dynamic';
 export default async function ResetPasswordPage({
   searchParams,
 }: {
-  searchParams: { token?: string | string[] };
+  searchParams: Promise<{ token?: string | string[] }>;
 }) {
-  const token = typeof searchParams.token === 'string' ? searchParams.token : '';
+  const { token: rawToken } = await searchParams;
+  const token = typeof rawToken === 'string' ? rawToken : '';
   let status: 'valid' | 'invalid' | 'unavailable';
   try {
     await dbConnect();
